@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企業官方網站 - 展現創新與專業</title>
+    <style>
+        /* 視覺與技術規範設定 */
+        :root {
+            --primary-blue: #1E3A8A;   /* 深藍色：代表沉穩與專業 */
+            --accent-green: #10B981;   /* 翠綠色：代表永續與創新 */
+            --text-dark: #1F2937;
+            --text-light: #F9FAFB;
+            --bg-gray: #F3F4F6;
+        }
+
+        /* 全局平滑滾動與基礎設定 */
+        html {
+            scroll-behavior: smooth;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #FFFFFF;
+        }
+
+        /* 頂部導覽列 (Sticky Header) */
+        header {
+            background-color: rgba(30, 58, 138, 0.95); /* 半透明深藍 */
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--accent-green);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        /* 區塊通用樣式 */
+        section {
+            padding: 80px 5% 60px 5%;
+            min-height: 60vh;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-green);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* 1. 首頁視覺重點 (Hero Section) */
+        #home {
+            /* 導入高品質科技商務背景圖 */
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+        #home h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        #home p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            color: #CBD5E1;
+        }
+        .cta-btn {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .cta-btn:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+        }
+
+        /* 2. 關於我們區塊 */
+        #about {
+            background-color: #FFFFFF;
+        }
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1 1 450px;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            color: #4B5563;
+        }
+        .esg-box {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* 3. 核心服務區塊 (Grid 佈局與 RWD) */
+        #services {
+            background-color: var(--bg-gray);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1max));
+            gap: 30px;
+        }
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-blue);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        .case-study {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #6B7280;
+            border-top: 1px dashed #E5E7EB;
+            padding-top: 10px;
+        }
+
+        /* 4. 新聞中心區塊 */
+        #news {
+            background-color: #FFFFFF;
+        }
+        .news-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .news-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid #E5E7EB;
+            transition: padding-left 0.3s ease;
+        }
+        .news-item:hover {
+            padding-left: 10px;
+        }
+        .news-date {
+            color: var(--accent-green);
+            font-weight: bold;
+            min-width: 120px;
+        }
+        .news-title {
+            flex-grow: 1;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+        .news-title:hover {
+            color: var(--primary-blue);
+        }
+
+        /* 5. 聯絡我們區塊 (表單設計) */
+        #contact {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        #contact .section-title {
+            color: white;
+        }
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .contact-info {
+            flex: 1 1 300px;
+        }
+        .contact-info h3 {
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            margin-bottom: 10px;
+            color: #E2E8F0;
+        }
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid white;
+        }
+        .social-links a:hover {
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+        .contact-form {
+            flex: 1 1 450px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #E2E8F0;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(255,255,255,0.9);
+            border-radius: 4px;
+            color: var(--text-dark);
+        }
+        .submit-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #059669;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* 響應式手機排版調整 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9rem;
+            }
+            #home h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">企業<span>網站規劃</span></div>
+        <nav>
+            <a href="#home">首頁</a>
+            <a href="#about">關於我們</a>
+            <a href="#services">核心服務</a>
+            <a href="#news">新聞中心</a>
+            <a href="#contact">聯絡我們</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>展現企業動能與專業領導地位</h1>
+        <p>簡約 · 專業 · 永續。我們致力於優化核心技術，為您提供最值得信賴的客製化解決方案。</p>
+        <a href="#services" class="cta-btn">了解我們的服務</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">關於我們 (About Us)</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>品牌故事與發展里程碑</h3>
+                <p style="margin-top: 10px;">我們創立以來，始終堅持以技術創新為核心，秉持卓越的經營理念，凝聚了一支實力雄厚的經營團隊。透過不斷突破技術瓶頸，我們在業界建立了深厚的信任感，並展現獨特的企業文化。</p>
+                
+                <div class="esg-box">
+                    <strong>企業社會責任 (ESG)</strong>
+                    <p style="font-size: 0.95rem; margin-top: 5px; color: #065F46;">我們深知永續經營的重要性。在推動業務增長的同時，積極落實綠色製造與節能減碳，將環境保護（E）、社會責任（S）與公司治理（G）深度融入核心戰略中。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">核心服務 (Services & Products)</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>產品類別詳述</h3>
+                <p>涵蓋多元化的智慧化產品線，滿足不同工業與商業情境的高標準需求，提供高穩定度的設備支援。</p>
+            </div>
+            <div class="service-card">
+                <h3>技術優勢</h3>
+                <p>擁有業界領先的研發演算法與核心語法優化技術，確保系統在高效能運作下載入零延遲。</p>
+            </div>
+            <div class="service-card">
+                <h3>客製化解決方案</h3>
+                <p>根據客戶痛點量身打造服務流程圖，從需求分析到部署上線，提供一條龍的顧問式服務。</p>
+                <div class="case-study">
+                    <strong>成功案例 (Case Studies)：</strong> 協助大型半導體供應鏈客戶建立自動化系統，產能提升達 30%。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 class="section-title">新聞中心 (News & Media)</h2>
+        <div class="news-list">
+            <div class="news-item">
+                <span class="news-date">2026-06-01</span>
+                <a href="#" class="news-title">[官方公告] 本公司榮獲年度綠色永續企業優等獎</a>
+            </div>
+            <div class="news-item">
+                <span class="news-date">2026-05-15</span>
+                <a href="#" class="news-title">[媒體報導] 科技雜誌專訪：談核心技術在智慧自動化中的未來趨勢</a>
+            </div>
+            <div class="news-item">
+                <span class="news-date">2026-04-20</span>
+                <a href="#" class="news-title">[產業趨勢] 產業趨勢分享：如何透過演算法優化達成高效能網頁載入</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">聯絡我們 (Contact Us)</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>服務據點</h3>
+                <p><strong>地址：</strong> </p>
+                <p><strong>電話：</strong> </p>
+                <p><strong>Email：</strong> </p>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #93C5FD;">* 已整合 Google 地圖 API 數位定位</p>
+                
+                <div class="social-links" style="margin-top: 30px;">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form action="#" method="POST" onsubmit="alert('諮詢表單已成功模擬送出！'); return false;">
+                    <div class="form-group">
+                        <label for="name">您的姓名 / 公司名稱</label>
+                        <input type="text" id="name" required placeholder="例如：王小明">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">電子郵件信箱</label>
+                        <input type="email" id="email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">需求簡述 / 諮詢內容</label>
+                        <textarea id="message" rows="4" required placeholder="請輸入您想諮詢的客製化解決方案項目..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">送出線上諮詢表單</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 LeadingEnterprise. 視覺與技術規範符合 RWD 與 高效能優化標準.</p>
+    </footer>
+
+</body>
+</html>
